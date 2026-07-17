@@ -185,22 +185,7 @@
                     }
                 });
             }
-
-            showExplanation();
             nextBtn.classList.remove('hidden');
-        }
-
-        function showExplanation() {
-            const q = currentQuestion;
-            const text = document.getElementById('explanation-text');
-            
-            // Generate basic explanation steps
-            let stepText = `Untuk mencari hasil dari $${q.dividend} \\div ${q.divisor}$, kita bisa bertanya: "${q.divisor} dikali berapa supaya jadi ${q.dividend}?"\n\n`;
-            stepText += `Karena $${q.answer} \\times ${q.divisor} = ${q.dividend}$, maka jawabannya adalah **${q.answer}**.`;
-            
-            // Format for display (replace $ with nothing for simple text or use a formatter)
-            text.innerHTML = stepText.replace(/\$/g, '');
-            explanationArea.classList.remove('hidden');
         }
 
         function nextQuestion() {
