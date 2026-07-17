@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pembagian Ceria - Puluhan & Ratusan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #f0f7ff 0%, #e0eaff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .kids-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom scrollbar for active screen content */
+        .scrollable-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollable-content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        /* Bounce animation for icons */
+        @keyframes playful-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .playful-bounce {
+            animation: playful-bounce 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="p-2 md:p-4">
+
+<div id="quiz-container" class="w-full max-w-2xl h-[95vh] max-h-[700px] bg-white rounded-3xl shadow-2xl flex flex-col overflow-hidden border-4 border-indigo-100 mx-auto my-auto">
+    
+    <!-- Header Area: Sleek & Compact -->
+    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-5 flex items-center justify-between shadow-sm z-20 flex-shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl playful-bounce">✏️</span>
+            <div>
+                <span class="text-lg kids-heading font-bold tracking-wide block leading-none">Pecahan & Pembagian</span>
+                <span class="text-[10px] font-bold text-indigo-100 uppercase">Latihan Dasar Matematika</span>
+            </div>
+        </div>
+        <!-- Progress Bar inside Header -->
+        <div class="flex-1 max-w-xs mx-4 hidden sm:block">
+            <div class="w-full bg-white/20 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+                <div id="progressBar" class="bg-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <span id="questionCounter" class="bg-black/20 px-3 py-1 rounded-full text-xs font-bold tracking-wider">1/30</span>
+        </div>
+    </div>
+
+    <!-- Main Content Area with Scroll Support -->
+    <div id="contentArea" class="scrollable-content flex-1 overflow-y-auto bg-slate-50/50 p-5 flex flex-col justify-between">
+        
+        <!-- Start / Category Selection Screen -->
+        <div id="startScreen" class="flex flex-col items-center justify-center text-center py-6 my-auto w-full">
+            <span class="text-6xl mb-4 playful-bounce">🍎</span>
+            <h1 class="text-2xl md:text-3xl kids-heading font-bold text-slate-800 leading-tight">Petualangan Pembagian Ceria!</h1>
+            <p class="text-slate-600 text-sm max-w-md mt-2 mb-6">Halo sahabat pintar! Mari uji kemampuan berhitungmu dengan menyelesaikan kuis pembagian seru yang dirancang khusus untukmu.</p>
+            
+            <!-- Category Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-md mb-6 text-left">
+                <button onclick="startQuiz('puluhan')" class="p-4 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-300 rounded-2xl transition-all text-left">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-xl">🔢</span>
+                        <h3 class="font-bold text-emerald-800 text-sm kids-heading">Kategori Puluhan</h3>
+                    </div>
+                    <p class="text-[11px] text-emerald-700 leading-relaxed">Pembagian angka puluhan (10-99) dengan angka satuan.</p>
+                </button>
+                <button onclick="startQuiz('ratusan')" class="p-4 bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 hover:border-amber-300 rounded-2xl transition-all text-left">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-xl">💯</span>
+                        <h3 class="font-bold text-amber-800 text-sm kids-heading">Kategori Ratusan</h3>
+                    </div>
+                    <p class="text-[11px] text-amber-700 leading-relaxed">Pembagian angka ratusan (100-999) dengan angka satuan.</p>
+                </button>
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl text-left text-xs text-slate-600 space-y-1.5 max-w-md w-full mb-6">
+                <p class="font-bold text-indigo-900 kids-heading text-xs">📋 Aturan Bermain:</p>
+                <p class="flex items-start gap-1"><span>•</span> <span>Terdiri dari 30 soal pilihan ganda acak.</span></p>
+                <p class="flex items-start gap-1"><span>•</span> <span>Pilihan jawaban diacak setiap kali kamu membuka soal.</span></p>
+                <p class="flex items-start gap-1"><span>•</span> <span>Dilengkapi dengan penjelasan bergambar interaktif.</span></p>
+            </div>
+        </div>
+
+        <!-- Quiz Screen (Hidden initially) -->
+        <div id="quizScreen" class="hidden flex-col items-center w-full my-auto text-center justify-center">
+            <!-- Question Badge and Category Title -->
+            <div class="w-full text-center">
+                <span id="questionCategory" class="inline-block bg-indigo-100 text-indigo-800 font-bold px-4 py-1 rounded-full text-[10px] uppercase tracking-wider mb-2 kids-heading">Pembagian Puluhan</span>
+                <h2 id="questionText" class="text-base md:text-lg font-bold text-slate-800 leading-snug px-2">Berapakah hasil pembagian berikut?</h2>
+            </div>
+
+            <!-- Mathematical Visual Display Board -->
+            <div id="mathBoard" class="my-6 flex items-center justify-center w-full">
+                <!-- Large styled math board for kids -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border-4 border-indigo-200 shadow-inner px-8 py-4 rounded-3xl flex items-center gap-4 text-slate-800">
+                    <span id="displayDividend" class="text-4xl font-extrabold text-indigo-600 kids-heading">45</span>
+                    <span class="text-3xl font-bold text-slate-400">÷</span>
+                    <span id="displayDivisor" class="text-4xl font-extrabold text-purple-600 kids-heading">5</span>
+                    <span class="text-3xl font-bold text-slate-400">=</span>
+                    <span class="text-4xl font-extrabold text-amber-500 kids-heading">?</span>
+                </div>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-md mt-2 mx-auto">
+                <!-- Answer buttons will be injected here dynamically -->
+            </div>
+
+            <!-- Explanation Box -->
+            <div id="explanationBox" class="hidden mt-5 bg-white border-2 border-indigo-50 p-4 rounded-2xl shadow-sm max-w-md w-full text-left mx-auto">
+                <p class="font-bold text-xs mb-1 kids-heading" id="explanationTitle">Jawaban:</p>
+                <div class="text-slate-600 text-xs leading-relaxed" id="explanationText">
+                    Rasionalisasi hitungan matematika akan ditampilkan di sini...
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Summary Screen (Hidden initially) -->
+        <div id="summaryScreen" class="hidden flex-col items-center justify-center text-center py-6 my-auto w-full">
+            <span id="summaryEmoji" class="text-6xl mb-3">🏆</span>
+            <h2 id="summaryBadge" class="text-2xl font-bold text-emerald-600 kids-heading">Hebat, Kamu Juara Matematika!</h2>
+            <p class="text-slate-500 text-xs mt-1">Kamu telah menyelesaikan 30 soal kuis pembagian dengan luar biasa.</p>
+
+            <div class="flex items-center gap-6 my-6 bg-white p-5 rounded-3xl border-2 border-indigo-50 shadow-sm mx-auto">
+                <div class="text-center">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Benar</p>
+                    <p id="summaryCorrect" class="text-3xl font-bold text-emerald-500 kids-heading">0</p>
+                </div>
+                <div class="w-px h-12 bg-slate-200"></div>
+                <div class="text-center">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Nilai Akhir</p>
+                    <p id="summaryScore" class="text-4xl font-bold text-indigo-600 kids-heading">0</p>
+                </div>
+            </div>
+
+            <button onclick="restartQuiz()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg transition-transform hover:scale-105 active:scale-95 text-xs mx-auto kids-heading">
+                Coba Kuis Lagi 🔄
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Footer Controller Area: Compact & Low Height -->
+    <div class="bg-slate-100 border-t border-slate-200 py-3 px-5 flex items-center justify-between z-10 flex-shrink-0">
+        <div class="text-xs text-slate-500 font-bold" id="scoreTracker">
+            Skor: <span id="currentScore" class="text-indigo-600 font-bold">0</span>/30
+        </div>
+        <button id="btnNext" disabled onclick="nextQuestion()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed kids-heading">
+            Lanjut Soal ➡️
+        </button>
+    </div>
+
+</div>
+
+<script>
+    // Audio Synthesis Setup
+    let audioCtx = null;
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+    function playBeep(type) {
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                osc.frequency.setValueAtTime(147, audioCtx.currentTime + 0.12); // D3
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } else if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            }
+        } catch (e) {
+            console.log('Audio Context Error:', e);
+        }
+    }
+
+    // Fisher-Yates array shuffling algorithm
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // Database of 30 structured division questions (15 Tens / 15 Hundreds)
+    const questionsDatabase = {
+        puluhan: [
+            { dividend: 24, divisor: 3, answer: 8, options: [8, 6, 7, 9], explanation: "Ada 24 apel dibagikan rata ke 3 keranjang. Setiap keranjang berisi 8 apel, karena 8 × 3 = 24." },
+            { dividend: 35, divisor: 5, answer: 7, options: [7, 6, 8, 5], explanation: "Ada 35 permen dibagikan ke 5 anak sama banyak. Tiap anak mendapat 7 permen, karena 7 × 5 = 35." },
+            { dividend: 48, divisor: 6, answer: 8, options: [8, 7, 9, 6], explanation: "Ada 48 buku ditata rapi pada 6 rak sama rata. Tiap rak mendapat 8 buku, karena 8 × 6 = 48." },
+            { dividend: 56, divisor: 8, answer: 7, options: [7, 8, 6, 9], explanation: "Ada 56 kue dibagikan ke 8 piring sama rata. Tiap piring berisi 7 kue, karena 7 × 8 = 56." },
+            { dividend: 72, divisor: 9, answer: 8, options: [8, 9, 7, 6], explanation: "Ada 72 butir telur diatur dalam 9 wadah. Setiap wadah berisi 8 butir, karena 8 × 9 = 72." },
+            { dividend: 63, divisor: 7, answer: 9, options: [9, 8, 7, 6], explanation: "Ada 63 kelereng dimasukkan ke 7 kantong. Setiap kantong berisi 9 kelereng, karena 9 × 7 = 63." },
+            { dividend: 45, divisor: 5, answer: 9, options: [9, 8, 7, 5], explanation: "Ada 45 bibit bunga ditanam pada 5 baris. Tiap baris berisi 9 bibit, karena 9 × 5 = 45." },
+            { dividend: 81, divisor: 9, answer: 9, options: [9, 8, 7, 6], explanation: "Ada 81 lembar kertas dibagikan ke 9 anak. Setiap anak mendapat 9 lembar, karena 9 × 9 = 81." },
+            { dividend: 32, divisor: 4, answer: 8, options: [8, 7, 9, 6], explanation: "Ada 32 potongan cokelat untuk 4 anak. Setiap anak mendapat 8 potong, karena 8 × 4 = 32." },
+            { dividend: 42, divisor: 6, answer: 7, options: [7, 6, 8, 9], explanation: "Ada 42 jeruk dimasukkan ke 6 kantong plastik. Tiap plastik berisi 7 jeruk, karena 7 × 6 = 42." },
+            { dividend: 54, divisor: 6, answer: 9, options: [9, 8, 7, 6], explanation: "Ada 54 balok kayu diletakkan pada 6 kotak mainan. Tiap kotak berisi 9 balok, karena 9 × 6 = 54." },
+            { dividend: 64, divisor: 8, answer: 8, options: [8, 7, 9, 6], explanation: "Ada 64 stiker dibagikan kepada 8 anak sama rata. Tiap anak menerima 8 stiker, karena 8 × 8 = 64." },
+            { dividend: 28, divisor: 4, answer: 7, options: [7, 6, 8, 9], explanation: "Ada 28 hiasan dipasang pada 4 papan pajangan. Tiap papan mendapat 7 hiasan, karena 7 × 4 = 28." },
+            { dividend: 49, divisor: 7, answer: 7, options: [7, 8, 6, 9], explanation: "Ada 49 mainan dikemas ke dalam 7 kotak kado. Tiap kado berisi 7 mainan, karena 7 × 7 = 49." },
+            { dividend: 36, divisor: 4, answer: 9, options: [9, 8, 7, 6], explanation: "Ada 36 pensil warna dimasukkan ke 4 gelas wadah. Tiap gelas berisi 9 pensil, karena 9 × 4 = 36." }
+        ],
+        ratusan: [
+            { dividend: 120, divisor: 4, answer: 30, options: [30, 20, 40, 25], explanation: "Ada 120 kue disimpan dalam 4 toples sama banyak. Setiap toples berisi 30 kue, karena 30 × 4 = 120." },
+            { dividend: 150, divisor: 5, answer: 30, options: [30, 25, 35, 40], explanation: "Ada 150 stiker ditempel merata pada 5 halaman album. Tiap halaman berisi 30 stiker, karena 30 × 5 = 150." },
+            { dividend: 180, divisor: 6, answer: 30, options: [30, 20, 40, 35], explanation: "Ada 180 butir mutiara dirangkai menjadi 6 kalung. Tiap kalung berisi 30 mutiara, karena 30 × 6 = 180." },
+            { dividend: 240, divisor: 8, answer: 30, options: [30, 40, 20, 25], explanation: "Ada 240 bibit pohon ditanam pada 8 petak lahan. Tiap petak mendapat 30 bibit, karena 30 × 8 = 240." },
+            { dividend: 360, divisor: 9, answer: 40, options: [40, 30, 50, 45], explanation: "Ada 360 lembar tiket konser dibagikan ke 9 kelas. Setiap kelas menerima 40 lembar, karena 40 × 9 = 360." },
+            { dividend: 144, divisor: 6, answer: 24, options: [24, 26, 22, 28], explanation: "Ada 144 jepit rambut dibagi rata untuk 6 anak perempuan. Tiap anak mendapat 24 jepit, karena 24 × 6 = 144." },
+            { dividend: 225, divisor: 9, answer: 25, options: [25, 15, 35, 20], explanation: "Ada 225 buah apel dikemas ke dalam 9 kantong besar. Tiap kantong berisi 25 buah, karena 25 × 9 = 225." },
+            { dividend: 128, divisor: 4, answer: 32, options: [32, 22, 42, 34], explanation: "Ada 128 bola kasti ditaruh di dalam 4 keranjang olah raga. Tiap keranjang berisi 32 bola, karena 32 × 4 = 128." },
+            { dividend: 350, divisor: 7, answer: 50, options: [50, 40, 60, 45], explanation: "Ada 350 lembar brosur diserahkan ke 7 kurir untuk dibagikan. Tiap kurir membawa 50 lembar, karena 50 × 7 = 350." },
+            { dividend: 400, divisor: 8, answer: 50, options: [50, 40, 60, 55], explanation: "Ada 400 mainan lego dimasukkan ke dalam 8 laci kotak. Tiap laci berisi 50 mainan, karena 50 × 8 = 400." },
+            { dividend: 162, divisor: 9, answer: 18, options: [18, 16, 20, 14], explanation: "Ada 162 botol susu ditata ke dalam 9 kardus pengiriman. Tiap kardus berisi 18 botol, karena 18 × 9 = 162." },
+            { dividend: 256, divisor: 8, answer: 32, options: [32, 28, 36, 24], explanation: "Ada 256 kancing baju disimpan di dalam 8 stoples jahit. Tiap stoples diisi 32 kancing, karena 32 × 8 = 256." },
+            { dividend: 105, divisor: 5, answer: 21, options: [21, 23, 19, 25], explanation: "Ada 105 kg beras disumbangkan untuk 5 keluarga. Tiap keluarga mendapat 21 kg beras, karena 21 × 5 = 105." },
+            { dividend: 147, divisor: 7, answer: 21, options: [21, 11, 31, 23], explanation: "Ada 147 ikat bunga ditaruh pada 7 vas bunga berukuran sedang. Tiap vas berisi 21 ikat, karena 21 × 7 = 147." },
+            { dividend: 208, divisor: 4, answer: 52, options: [52, 42, 62, 48], explanation: "Ada 208 ekor bibit ikan mas disebar ke dalam 4 kolam ternak. Tiap kolam berisi 52 ekor, karena 52 × 4 = 208." }
+        ]
+    };
+
+    let selectedCategory = 'puluhan';
+    let currentQuestionsList = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+    let shuffledOptionsList = [];
+
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const summaryScreen = document.getElementById('summaryScreen');
+
+    const progressBar = document.getElementById('progressBar');
+    const questionCounter = document.getElementById('questionCounter');
+    const questionCategory = document.getElementById('questionCategory');
+    const displayDividend = document.getElementById('displayDividend');
+    const displayDivisor = document.getElementById('displayDivisor');
+    const optionsGrid = document.getElementById('optionsGrid');
+
+    const explanationBox = document.getElementById('explanationBox');
+    const explanationTitle = document.getElementById('explanationTitle');
+    const explanationText = document.getElementById('explanationText');
+
+    const scoreTracker = document.getElementById('scoreTracker');
+    const currentScore = document.getElementById('currentScore');
+    const btnNext = document.getElementById('btnNext');
+
+    // Trigger quiz with chosen category
+    function startQuiz(category) {
+        playBeep('click');
+        selectedCategory = category;
+        
+        // Prepare questions (Combine or take single list depending on category)
+        if (category === 'puluhan') {
+            currentQuestionsList = shuffleArray(questionsDatabase.puluhan);
+        } else {
+            currentQuestionsList = shuffleArray(questionsDatabase.ratusan);
+        }
+
+        // Hide start screen and activate quiz layout
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        
+        currentIdx = 0;
+        score = 0;
+        currentScore.innerText = score;
+        scoreTracker.classList.remove('hidden');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        answered = false;
+        btnNext.disabled = true;
+        explanationBox.classList.add('hidden');
+
+        const q = currentQuestionsList[currentIdx];
+
+        // Header and Category Visual Updates
+        questionCounter.innerText = `${currentIdx + 1}/30`;
+        progressBar.style.width = `${((currentIdx + 1) / 30) * 100}%`;
+        questionCategory.innerText = selectedCategory === 'puluhan' ? 'Pembagian Puluhan' : 'Pembagian Ratusan';
+        questionCategory.className = selectedCategory === 'puluhan' 
+            ? 'inline-block bg-emerald-100 text-emerald-800 font-bold px-4 py-1 rounded-full text-[10px] uppercase tracking-wider mb-2 kids-heading'
+            : 'inline-block bg-amber-100 text-amber-800 font-bold px-4 py-1 rounded-full text-[10px] uppercase tracking-wider mb-2 kids-heading';
+
+        // Update Math Board Elements
+        displayDividend.innerText = q.dividend;
+        displayDivisor.innerText = q.divisor;
+
+        // Shuffle options array so that the correct answer's position is completely random!
+        shuffledOptionsList = shuffleArray(q.options);
+
+        // Render Options buttons in randomized grid cells
+        optionsGrid.innerHTML = '';
+        shuffledOptionsList.forEach((optValue, index) => {
+            const btn = document.createElement('button');
+            btn.className = "py-3 px-4 bg-white hover:bg-indigo-50/50 border-2 border-slate-200 hover:border-indigo-300 rounded-2xl font-bold text-slate-700 text-sm flex justify-center items-center gap-1 transition-all shadow-sm active:scale-95 kids-heading";
+            btn.innerText = optValue;
+            
+            // Check if current option matches answer
+            const isCorrect = (optValue === q.answer);
+            btn.onclick = () => selectOption(btn, isCorrect, index);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function selectOption(selectedBtn, isCorrect, selectedIndex) {
+        if (answered) return;
+        answered = true;
+
+        const buttons = optionsGrid.querySelectorAll('button');
+
+        if (isCorrect) {
+            playBeep('correct');
+            selectedBtn.className = "py-3 px-4 bg-emerald-500 border-2 border-emerald-600 text-white rounded-2xl font-bold text-sm flex justify-center items-center gap-1 transition-all shadow-md scale-102 kids-heading";
+            score++;
+            currentScore.innerText = score;
+            
+            explanationTitle.innerHTML = "🎉 Luar Biasa! Jawabanmu Benar!";
+            explanationTitle.className = "font-bold text-xs text-emerald-600 mb-1 kids-heading";
+        } else {
+            playBeep('wrong');
+            selectedBtn.className = "py-3 px-4 bg-rose-500 border-2 border-rose-600 text-white rounded-2xl font-bold text-sm flex justify-center items-center gap-1 transition-all shadow-md scale-98 opacity-95 kids-heading";
+            
+            // Show child correct option
+            buttons.forEach((btn, index) => {
+                const optVal = shuffledOptionsList[index];
+                const currentQuest = currentQuestionsList[currentIdx];
+                if (optVal === currentQuest.answer) {
+                    btn.className = "py-3 px-4 bg-emerald-500 border-2 border-emerald-600 text-white rounded-2xl font-bold text-sm flex justify-center items-center gap-1 transition-all shadow-md kids-heading";
+                }
+            });
+
+            explanationTitle.innerHTML = "💡 Belajar Lagi, Yuk!";
+            explanationTitle.className = "font-bold text-xs text-rose-500 mb-1 kids-heading";
+        }
+
+        // Show educational explanation cards to kid
+        const q = currentQuestionsList[currentIdx];
+        explanationText.innerHTML = `
+            <p class="mb-1"><strong>${q.dividend} ÷ ${q.divisor} = ${q.answer}</strong></p>
+            <p>${q.explanation}</p>
+        `;
+        explanationBox.classList.remove('hidden');
+        btnNext.disabled = false;
+    }
+
+    function nextQuestion() {
+        playBeep('click');
+        if (currentIdx < currentQuestionsList.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showSummary();
+        }
+    }
+
+    // Final Screen statistics displaying
+    function showSummary() {
+        quizScreen.classList.add('hidden');
+        summaryScreen.classList.remove('hidden');
+        scoreTracker.classList.add('hidden');
+
+        document.getElementById('summaryCorrect').innerText = score;
+        const finalScore = Math.round((score / 30) * 100);
+        document.getElementById('summaryScore').innerText = finalScore;
+
+        const summaryEmoji = document.getElementById('summaryEmoji');
+        const summaryBadge = document.getElementById('summaryBadge');
+
+        if (finalScore === 100) {
+            summaryEmoji.innerText = "👑";
+            summaryBadge.innerText = "Sempurna! Kamu Sang Maestro Pembagian 🌟";
+            summaryBadge.className = "text-xl font-bold text-amber-500 kids-heading";
+        } else if (finalScore >= 80) {
+            summaryEmoji.innerText = "💖";
+            summaryBadge.innerText = "Hebat Sekali! Kamu Sangat Berbakat Matematika! 👍";
+            summaryBadge.className = "text-xl font-bold text-emerald-600 kids-heading";
+        } else if (finalScore >= 60) {
+            summaryEmoji.innerText = "🌟";
+            summaryBadge.innerText = "Bagus! Terus Latih Kemampuan Berhitungmu! 📚";
+            summaryBadge.className = "text-xl font-bold text-indigo-600 kids-heading";
+        } else {
+            summaryEmoji.innerText = "✏️";
+            summaryBadge.innerText = "Tetap Semangat, Ayo Berlatih Sekali Lagi! 💪";
+            summaryBadge.className = "text-xl font-bold text-slate-600 kids-heading";
+        }
+    }
+
+    // Reset whole game properties
+    function restartQuiz() {
+        playBeep('click');
+        summaryScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
